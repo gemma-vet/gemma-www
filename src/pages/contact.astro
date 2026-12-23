@@ -1,0 +1,232 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { links } from '../data/site';
+
+// EmailJS (same service/template/public key as the original site's contact form).
+const emailjs = { service: 'service_aux9q8h', template: 'contactform', publicKey: '7JhZZoK59ZPor12pY' };
+---
+
+<Base title="Contact" description="Questions about Gemma Vet for your clinic or your pet? Get in touch at hello@gemma.vet.">
+  <PageHero eyebrow="Contact" title={'So nice to <span class="hl">meet you</span>'} lede="Most answers are in our FAQs. For anything else, send us a note." center />
+
+  <section class="section">
+    <div class="container layout">
+      <div class="cards">
+        <div class="card">
+          <span class="icon"><Icon name="users" /></span>
+          <h2>Veterinary teams</h2>
+          <p>Setting up takes minutes in the app. Most questions are answered in our{' '}<a href="/vets/#faq">vet team FAQ</a>.</p>
+        </div>
+        <div class="card">
+          <span class="icon"><Icon name="heart" /></span>
+          <h2>Pet parents</h2>
+          <p>
+            Getting started? See the{' '}<a href="/pet-parents/#faq">pet parent FAQ</a>. <strong>For questions about your pet’s health, please call your
+            clinic</strong> — we can’t see medical records or give veterinary advice.
+          </p>
+        </div>
+        <div class="card">
+          <span class="icon"><Icon name="mail" /></span>
+          <h2>Email</h2>
+          <p><a href={`mailto:${links.email}`}>{links.email}</a></p>
+        </div>
+      </div>
+
+      <form class="form" data-contact-form data-service={emailjs.service} data-template={emailjs.template} data-key={emailjs.publicKey}>
+        <h2>Send us a message</h2>
+        <fieldset>
+          <legend>I am a…</legend>
+          <label class="chip"><input type="radio" name="topic" value="Veterinary professional" checked /> Vet professional</label>
+          <label class="chip"><input type="radio" name="topic" value="Pet parent" /> Pet parent</label>
+          <label class="chip"><input type="radio" name="topic" value="Other" /> Other</label>
+        </fieldset>
+        <label>
+          Your name
+          <input name="name" type="text" autocomplete="name" required />
+        </label>
+        <label>
+          Your email
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="5" required placeholder="How can we help?"></textarea>
+        </label>
+        <button class="btn btn--primary" type="submit">Send message</button>
+        <p class="status" role="status" aria-live="polite"></p>
+        <noscript><p>Please email <a href={`mailto:${links.email}`}>{links.email}</a>.</p></noscript>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .cards {
+    display: grid;
+    gap: 1rem;
+  }
+  .card {
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .card h2 {
+    font-size: 1.125rem;
+    margin-bottom: 0.35rem;
+  }
+  .card p {
+    color: var(--muted);
+    margin: 0;
+  }
+  .icon {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--sage);
+    color: var(--green-700);
+    margin-bottom: 0.75rem;
+  }
+  .form {
+    display: grid;
+    gap: 1.1rem;
+    padding: clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem);
+    border-radius: var(--radius-lg);
+    background: #fff;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+  }
+  .form h2 {
+    font-size: 1.5rem;
+    margin: 0;
+  }
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  legend {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    margin-bottom: 0.5rem;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 48px;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    font-size: 0.9375rem;
+  }
+  .chip:has(input:checked) {
+    background: var(--sage);
+    border-color: var(--green-300);
+    color: var(--green-900);
+  }
+  .chip input {
+    accent-color: var(--green-700);
+  }
+  label {
+    display: grid;
+    gap: 0.4rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+  input:not([type='radio']),
+  textarea {
+    font: 400 1rem/1.5 var(--font);
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--sage-50);
+    color: var(--ink);
+  }
+  input:not([type='radio']):focus,
+  textarea:focus {
+    outline: 2px solid var(--green-500);
+    outline-offset: 1px;
+    background: #fff;
+  }
+  .form .btn {
+    justify-self: start;
+  }
+  .status {
+    margin: 0;
+    min-height: 1.5em;
+    font-size: 0.9375rem;
+  }
+  .status.ok {
+    color: var(--green-700);
+  }
+  .status.err {
+    color: var(--red);
+  }
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const data = new FormData(form);
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    status.className = 'status';
+    status.textContent = '';
+    try {
+      const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          service_id: form.dataset.service,
+          template_id: form.dataset.template,
+          user_id: form.dataset.key,
+          template_params: {
+            name: data.get('name'),
+            email: data.get('email'),
+            message: `[${data.get('topic')}] ${data.get('message')}`,
+          },
+        }),
+      });
+      if (!res.ok) throw new Error(await res.text());
+      const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+      if (typeof gtag === 'function') {
+        gtag('event', 'contact_submit', {
+          topic: String(data.get('topic') || 'unknown'),
+          transport_type: 'beacon',
+        });
+      }
+      form.reset();
+      status.classList.add('ok');
+      status.textContent = 'Thanks! Your message has been sent.';
+    } catch {
+      status.classList.add('err');
+      status.textContent = 'Sorry, something went wrong. Please email hello@gemma.vet.';
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send message';
+    }
+  });
+</script>

@@ -1,0 +1,45 @@
+---
+import { appStoreUrl, playStoreUrl } from '../scripts/attribution';
+
+interface Props {
+  size?: 'sm' | 'md';
+  /** Where the badges sit (GA4 `store_click` placement, Play `utm_content`, App Store `ct`). */
+  placement: string;
+}
+const { size = 'md', placement } = Astro.props;
+const h = size === 'sm' ? 48 : 52;
+// Untagged visit defaults; Base.astro swaps in the visitor's external campaign client-side.
+const play = playStoreUrl(null, placement);
+const ios = appStoreUrl(null, placement);
+---
+
+<div class="badges" style={`--badge-h: ${h}px`}>
+  <a href={ios} aria-label="Download Gemma Vet on the App Store" data-store="ios" data-placement={placement}>
+    <img src="/svg/badge-app-store.svg" alt="" width={Math.round((169 / 57) * h)} height={h} loading="lazy" />
+  </a>
+  <a href={play} aria-label="Get Gemma Vet on Google Play" data-store="android" data-placement={placement}>
+    <img src="/svg/badge-google-play.svg" alt="" width={Math.round((182 / 57) * h)} height={h} loading="lazy" />
+  </a>
+</div>
+
+<style>
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    border-radius: 8px;
+    transition: transform 0.15s ease;
+  }
+  a:hover {
+    transform: translateY(-2px);
+  }
+  img {
+    height: var(--badge-h, 52px);
+    width: auto;
+  }
+</style>

@@ -1,0 +1,171 @@
+---
+import StoreBadges from './StoreBadges.astro';
+import { company, links } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="top">
+      <div class="brand-col">
+        <a href="/" aria-label="Gemma Vet home">
+          <img src="/svg/logo-gemma-light.svg" alt="Gemma" width="160" height="33" loading="lazy" />
+        </a>
+        <p>Real-time pet care updates that keep veterinary teams and pet families connected.</p>
+        <StoreBadges size="sm" placement="footer" />
+      </div>
+
+      <nav aria-label="Footer" class="cols">
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/vets/">For vet teams</a></li>
+            <li><a href="/pet-parents/">For pet parents</a></li>
+            <li><a href="/app/?placement=footer-nav">Download the app</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/about/#board">Board of advisors</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href={`mailto:${links.email}`}>{links.email}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Privacy</h2>
+          <ul>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/delete/">Delete your account</a></li>
+          </ul>
+          <div class="socials">
+            <a href={links.instagram} target="_blank" rel="noopener noreferrer" aria-label="Gemma Vet on Instagram">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
+                ><path
+                  fill="currentColor"
+                  d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM21.9 7.1c-.1-1.6-.4-3-1.6-4.2C19 1.6 17.6 1.3 16 1.2 14.4 1.1 9.6 1.1 8 1.2c-1.6.1-3 .4-4.2 1.6C2.6 4 2.3 5.4 2.2 7c-.1 1.6-.1 6.4 0 8 .1 1.6.4 3 1.6 4.2 1.2 1.2 2.6 1.5 4.2 1.6 1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6 1.2-1.2 1.5-2.6 1.6-4.2.1-1.6.1-6.3.1-7.9Zm-2.2 9.7a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.2 3.2 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7a3.2 3.2 0 0 1 1.8-1.8c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7Z"
+                ></path></svg
+              >
+            </a>
+            <a href={links.x} target="_blank" rel="noopener noreferrer" aria-label="Gemma Vet on X">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
+                ><path
+                  fill="currentColor"
+                  d="M17.8 2.5h3.1l-6.8 7.8 8 10.6h-6.3l-4.9-6.4-5.6 6.4H2.2l7.3-8.3L1.8 2.5h6.4l4.4 5.9 5.2-5.9Zm-1.1 16.5h1.7L7.4 4.3H5.6L16.7 19Z"
+                ></path></svg
+              >
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="bottom">
+      <p>&copy; {year} Gemma Vet · {company.legalName} · {company.location}</p>
+      <p>Gemma delivers updates from your care team and is not a substitute for veterinary advice.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--green-950);
+    color: rgb(255 255 255 / 78%);
+    padding-block: 4.5rem 2rem;
+    font-size: 0.9375rem;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: 1.1fr 1.6fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgb(255 255 255 / 12%);
+  }
+  .brand-col > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+  }
+  .brand-col p {
+    max-width: 22rem;
+    margin: 1rem 0 1.5rem;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  h2 {
+    color: #fff;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+  a {
+    color: rgb(255 255 255 / 82%);
+    text-decoration: none;
+  }
+  ul a {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.15rem;
+  }
+  a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .socials {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .socials a {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 10%);
+  }
+  .socials a:hover {
+    background: rgb(255 255 255 / 20%);
+  }
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-top: 1.75rem;
+    font-size: 0.8125rem;
+    color: rgb(255 255 255 / 60%);
+  }
+  .bottom p {
+    margin: 0;
+  }
+  @media (max-width: 860px) {
+    .top {
+      grid-template-columns: 1fr;
+    }
+    ul {
+      gap: 0;
+    }
+    ul a {
+      min-height: 48px;
+    }
+  }
+  @media (max-width: 520px) {
+    .cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

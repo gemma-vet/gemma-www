@@ -1,0 +1,350 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PhoneFeed from '../components/PhoneFeed.astro';
+import SmsCard from '../components/SmsCard.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import Testimonials from '../components/Testimonials.astro';
+import FaqSection from '../components/FaqSection.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { petParentFaqs } from '../data/site';
+import parentPhoto from '../assets/photos/pet-parent-sofa.jpg';
+
+const appFeatures = [
+  { icon: 'bell', title: 'Free push notifications', text: 'Get every update the moment it’s posted — and fewer text messages.' },
+  { icon: 'paw', title: '“My Pets” history', text: 'All of your pets and every visit in one place, long after you’ve gone home.' },
+  { icon: 'download', title: 'Save & share', text: 'Save photos and videos to your phone or share them with family and friends.' },
+  { icon: 'heart', title: 'React & say thanks', text: 'Send a ❤️ or 👍 so the care team knows you’ve seen their update.' },
+  { icon: 'star', title: 'Share feedback', text: 'Tell your clinic how they did after the visit — it helps them improve.' },
+  { icon: 'link', title: 'Open shared links', text: 'When the app is installed, your clinic’s text links open right in it.' },
+] as const;
+---
+
+<Base
+  title="For pet parents"
+  description="See photos, videos and notes from your pet’s vet team in real time — by private text link or the free Gemma Vet app."
+>
+  <PageHero
+    eyebrow="For pet parents"
+    title={'See how your pet is doing — <span class="hl">right from your phone</span>'}
+    lede="When your pet is in the hospital, every hour feels long. With Gemma, the people caring for them send you photos, videos and notes as it happens."
+  >
+    <StoreBadges placement="pet-parents-hero" />
+    <p class="free-note">Free for pet parents · iPhone & Android</p>
+    <div slot="visual" class="pp-visual">
+      <PhoneFeed pet="beagle" eager />
+      <SmsCard class="pp-sms" pet="Milo" clinic="Oakwood Animal Hospital" />
+    </div>
+  </PageHero>
+
+  <section class="section" aria-labelledby="two-ways-title">
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <span class="eyebrow">Two ways to follow along</span>
+        <h2 id="two-ways-title">Pick whatever feels easiest</h2>
+        <p class="lede">Your clinic adds your mobile number when your pet checks in. From there, it’s up to you.</p>
+      </div>
+      <div class="ways">
+        <article class="way" data-reveal>
+          <span class="tag">No download needed</span>
+          <span class="way-icon"><Icon name="message" size={28} /></span>
+          <h3>Tap the text link</h3>
+          <p>
+            Each time there’s news, you’ll get a text with a private link. Tap it to see your pet’s photos, videos and
+            notes in your browser — no account, no password.
+          </p>
+          <ul class="check-list">
+            <li>Works on any phone</li>
+            <li>Private to you and your co-owners</li>
+            <li>Photos, videos and notes in one feed</li>
+          </ul>
+        </article>
+        <article class="way way--app" data-reveal>
+          <span class="tag tag--light">Recommended</span>
+          <span class="way-icon"><Icon name="bell" size={28} /></span>
+          <h3>Get the free Gemma Vet app</h3>
+          <p>
+            Sign in with the same mobile number your clinic has on file and turn on notifications. Updates arrive as push
+            notifications instead of texts — and stay in your “My Pets” history.
+          </p>
+          <ul class="check-list">
+            <li>Instant push notifications</li>
+            <li>Every visit, photo and video saved</li>
+            <li>Save, share, react and leave feedback</li>
+          </ul>
+          <StoreBadges size="sm" placement="pet-parents-way" />
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sage" aria-labelledby="app-title">
+    <div class="container">
+      <div class="app-split">
+        <div class="photo" data-reveal>
+          <Image src={parentPhoto} alt="A pet parent smiling at a care update on her phone" widths={[480, 760, 1000]} sizes="(max-width: 960px) 90vw, 520px" loading="lazy" />
+        </div>
+        <div data-reveal>
+          <span class="eyebrow">In the app</span>
+          <h2 id="app-title">Made for the moments you can’t be there</h2>
+          <p class="lede">
+            The Gemma Vet app turns your clinic’s updates into a lasting record of your pet’s care — and a little bit of
+            reassurance whenever you need it.
+          </p>
+        </div>
+      </div>
+      <FeatureGrid features={[...appFeatures]} />
+    </div>
+  </section>
+
+  <Testimonials title="Peace of mind, in their words" />
+  <FaqSection groups={[{ items: petParentFaqs }]} heading="Questions from pet parents" />
+
+  <section class="refer-wrap" aria-labelledby="refer-vet-title">
+    <div class="container">
+      <div class="refer-card" data-reveal>
+        <span class="refer-icon"><Icon name="users" size={26} /></span>
+        <div class="refer-copy">
+          <h2 id="refer-vet-title">Wish your regular vet sent updates like this?</h2>
+          <p>
+            Tell your primary-care or specialty clinic about Gemma Vet. Any veterinary team can set it up in
+            minutes — nothing to install on clinic computers.
+          </p>
+        </div>
+        <div class="refer-actions">
+          <button
+            type="button"
+            class="btn btn--primary"
+            data-share-vet
+            data-share-url="https://www.gemma.vet/vets/?utm_source=pet_parent_share&utm_medium=referral"
+          >
+            <Icon name="link" size={18} />
+            <span data-share-label>Share with your vet</span>
+          </button>
+          <a class="btn btn--ghost" href="/vets/">
+            For vet teams <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand audience="parents" title="Get the Gemma Vet app" text="Free on iPhone and Android. Sign in with the mobile number your clinic has on file to see your pets and receive updates instantly." />
+</Base>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-share-vet]');
+  if (btn) {
+    const label = btn.querySelector<HTMLElement>('[data-share-label]');
+    const shareUrl = btn.dataset.shareUrl || 'https://www.gemma.vet/vets';
+    const shareText =
+      'Our pet’s care team sent us real-time photo and video updates with Gemma Vet — any veterinary team can set it up in minutes, with nothing to install on clinic computers:';
+    let resetTimer: number | undefined;
+
+    const trackShare = (method: string) => {
+      const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+      if (typeof gtag === 'function') {
+        gtag('event', 'share_vet_click', { method, transport_type: 'beacon' });
+      }
+    };
+
+    const flashCopied = () => {
+      if (!label) return;
+      label.textContent = 'Link copied!';
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        label.textContent = 'Share with your vet';
+      }, 2400);
+    };
+
+    btn.addEventListener('click', async () => {
+      if (typeof navigator.share === 'function') {
+        try {
+          await navigator.share({ title: 'Gemma Vet for veterinary teams', text: shareText, url: shareUrl });
+          trackShare('web_share');
+          return;
+        } catch (err) {
+          if (err instanceof DOMException && err.name === 'AbortError') return;
+        }
+      }
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
+          trackShare('clipboard');
+          flashCopied();
+          return;
+        } catch {
+          // Fall through to navigating directly to /vets
+        }
+      }
+      trackShare('navigate');
+      window.location.href = '/vets';
+    });
+  }
+</script>
+
+<style>
+  .free-note {
+    margin: 0.85rem 0 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .pp-visual {
+    position: relative;
+    padding: 2rem 0 2rem 4rem;
+  }
+  .pp-visual :global(.pp-sms) {
+    position: absolute;
+    left: -2rem;
+    bottom: 4rem;
+    width: 260px;
+  }
+
+  .ways {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    max-width: 64rem;
+    margin-inline: auto;
+  }
+  .way {
+    position: relative;
+    padding: clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem);
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .way p {
+    color: var(--muted);
+  }
+  .way--app {
+    background: linear-gradient(160deg, var(--green-700), var(--green-900));
+    border-color: transparent;
+    color: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+  .way--app h3 {
+    color: #fff;
+  }
+  .way--app p {
+    color: rgb(255 255 255 / 82%);
+  }
+  .way--app .check-list li::before {
+    background-color: var(--green-300);
+  }
+  .tag {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--sage);
+    color: var(--green-900);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .tag--light {
+    background: rgb(255 255 255 / 16%);
+    color: #fff;
+  }
+  .way-icon {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    background: #fff;
+    color: var(--green-700);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.5rem;
+  }
+  .way h3 {
+    font-size: 1.5rem;
+  }
+
+  .app-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+  .photo {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    aspect-ratio: 16 / 11;
+  }
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .refer-wrap {
+    padding-block: 0 clamp(2.5rem, 2rem + 2vw, 3.75rem);
+  }
+  .refer-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.5rem 2rem;
+    padding: clamp(1.75rem, 1.5rem + 1.5vw, 2.5rem);
+    border-radius: var(--radius-lg);
+    background: var(--sage);
+    border: 1px solid var(--line);
+  }
+  .refer-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: #fff;
+    color: var(--green-700);
+    box-shadow: var(--shadow-sm);
+  }
+  .refer-copy h2 {
+    font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+    margin-bottom: 0.35rem;
+  }
+  .refer-copy p {
+    margin: 0;
+    color: var(--muted);
+    max-width: 40rem;
+  }
+  .refer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  @media (max-width: 960px) {
+    .ways,
+    .app-split,
+    .refer-card {
+      grid-template-columns: 1fr;
+    }
+    .pp-visual {
+      padding-left: 0;
+    }
+    .pp-visual :global(.pp-sms) {
+      left: -1rem;
+    }
+  }
+  @media (max-width: 620px) {
+    .pp-visual :global(.phone) {
+      --w: 240px;
+    }
+    .pp-visual :global(.pp-sms) {
+      left: 0;
+      width: 220px;
+      font-size: 12px;
+      bottom: 1rem;
+    }
+  }
+</style>

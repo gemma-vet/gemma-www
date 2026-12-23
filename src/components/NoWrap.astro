@@ -1,0 +1,10 @@
+---
+import { splitNoWrap } from '../lib/nowrap';
+
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+{splitNoWrap(text).map((s) => (s.nowrap ? <span class="nowrap">{s.text}</span> : s.text))}

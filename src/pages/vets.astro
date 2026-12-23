@@ -1,0 +1,325 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PhoneFeed from '../components/PhoneFeed.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import Icon from '../components/Icon.astro';
+import BoardVoices from '../components/BoardVoices.astro';
+import FaqSection from '../components/FaqSection.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { vetFaqs } from '../data/site';
+import heroPhoto from '../assets/photos/vet-cat.jpg';
+
+const features = [
+  {
+    icon: 'camera',
+    title: 'Photo, video & text updates',
+    text: 'Share multiple photos, videos and one-tap message templates in seconds. Updates are one-way, so there’s no chat inbox to monitor.',
+  },
+  {
+    icon: 'users',
+    title: 'Shared clinic teams',
+    text: 'Invite colleagues with a link or join code. Everyone on the team sees every patient and can post updates.',
+  },
+  {
+    icon: 'heart',
+    title: 'Co-owners & family',
+    text: 'Add multiple phone numbers per patient so every caregiver gets the same updates at the same time.',
+  },
+  {
+    icon: 'mail',
+    title: 'Referring-vet digests',
+    text: 'Send the referring veterinarian an email digest of the latest photos, videos and notes for coordinated care.',
+  },
+  {
+    icon: 'star',
+    title: 'Post-visit feedback',
+    text: 'Request feedback when a visit ends, then use the “Reviewed” filter to see which families have responded.',
+  },
+  {
+    icon: 'search',
+    title: 'Patient archive & search',
+    text: 'Look up returning patients by pet name, owner or phone in one tap — their details and visit history carry right over.',
+  },
+] as const;
+
+const workflow = [
+  { t: 'Create your team', d: 'Sign in with your mobile number and name your clinic team.' },
+  { t: 'Invite colleagues', d: 'Share an invite link or join code — doctors, nurses, techs and CSRs.' },
+  { t: 'Add a patient', d: 'Enter pet and owner details — or pull up a returning patient in one tap.' },
+  { t: 'Post updates', d: 'Send photos, videos or a one-tap template note by private text link or push.' },
+  { t: 'Close the loop', d: 'Archive at discharge, send feedback requests and referring-vet digests.' },
+];
+---
+
+<Base
+  title="For veterinary teams"
+  description="Share photo, video and text care updates with pet parents in seconds. Shared clinic teams, referring-vet digests and post-visit feedback — all from your phone."
+>
+  <PageHero
+    eyebrow="For veterinary teams"
+    title={'Spend your time on patients, <span class="hl">not phone tag</span>'}
+    lede="Gemma Vet gives your whole team one simple way to show families how their pet is doing — so the phone rings less and clients trust you more."
+  >
+    <div class="hero-ctas">
+      <a class="btn btn--primary" href="/app/?placement=vets-hero">Get the app — it takes minutes <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="#workflow">See how it works</a>
+    </div>
+    <ul class="hero-points" aria-label="Highlights">
+      <li><Icon name="devices" size={18} /> iPhone & Android</li>
+      <li><Icon name="clock" size={18} /> Set up in minutes</li>
+      <li><Icon name="shield" size={18} /> Encrypted in transit & at rest</li>
+    </ul>
+    <div slot="visual" class="vets-visual">
+      <div class="photo">
+        <Image src={heroPhoto} alt="A veterinarian gently petting an orange tabby cat on an exam table" widths={[480, 760]} sizes="(max-width: 960px) 90vw, 460px" loading="eager" fetchpriority="high" />
+      </div>
+      <PhoneFeed pet="cat" variant="clinic" class="vets-phone" eager />
+    </div>
+  </PageHero>
+
+  <section class="section" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Everything your team needs</span>
+        <h2 id="features-title">Built for busy ERs, specialty hospitals and general practices</h2>
+        <p class="lede">Simple enough to use between treatments, powerful enough to replace a pile of callbacks.</p>
+      </div>
+      <FeatureGrid features={[...features]} />
+    </div>
+  </section>
+
+  <section class="section section--sage" id="workflow" aria-labelledby="workflow-title">
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <span class="eyebrow">Your workflow</span>
+        <h2 id="workflow-title">From admission to discharge</h2>
+      </div>
+      <ol class="timeline">
+        {
+          workflow.map((w, i) => (
+            <li data-reveal>
+              <span class="dot">{i + 1}</span>
+              <h3>{w.t}</h3>
+              <p>{w.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="why-title">
+    <div class="container why">
+      <div data-reveal>
+        <span class="eyebrow">Why it works</span>
+        <h2 id="why-title">A picture really is worth a thousand words</h2>
+        <p class="lede">
+          Families worry most when they can’t visit. A 10-second video of their pet eating breakfast answers more
+          questions than a five-minute phone call — and frees your team to focus on care.
+        </p>
+      </div>
+      <ul class="why-list">
+        <li data-reveal>
+          <strong>Fewer “just checking in” calls</strong>
+          <span>Proactive updates mean families don’t need to call for reassurance.</span>
+        </li>
+        <li data-reveal>
+          <strong>Happier, more loyal clients</strong>
+          <span>Transparency builds trust — and shows up in your reviews.</span>
+        </li>
+        <li data-reveal>
+          <strong>Nothing for clients to install</strong>
+          <span>Every update arrives as a private text link that opens in any browser.</span>
+        </li>
+        <li data-reveal>
+          <strong>Privacy built in</strong>
+          <span>Encrypted in transit and at rest. We never sell your data or run ad tracking.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <BoardVoices />
+  <FaqSection groups={[{ items: vetFaqs }]} heading="Questions from vet teams" />
+  <CtaBand audience="vets" title="Bring Gemma Vet to your clinic" text="Download the app, create your team and post your first update today. No training, IT setup or integration needed." />
+</Base>
+
+<style>
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+  .hero-points {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .hero-points li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .hero-points :global(svg) {
+    color: var(--green-700);
+  }
+  .vets-visual {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    min-height: 540px;
+  }
+  .photo {
+    position: absolute;
+    inset: 0 105px 40px 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% center;
+  }
+  .vets-visual :global(.vets-phone) {
+    position: absolute;
+    --w: 238px;
+    right: 0;
+    bottom: -16px;
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--green-300) 0 8px, transparent 8px 14px);
+  }
+  .timeline li {
+    position: relative;
+    text-align: center;
+  }
+  .dot {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background: var(--green-700);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 0 0 6px var(--sage);
+  }
+  .timeline h3 {
+    font-size: 1.0625rem;
+    margin-bottom: 0.35rem;
+  }
+  .timeline p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    margin: 0;
+  }
+
+  .why {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .why-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .why-list li {
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    background: var(--sage-50);
+    border: 1px solid var(--line);
+  }
+  .why-list strong {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    line-height: 1.3;
+  }
+  .why-list span {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 960px) {
+    .timeline {
+      grid-template-columns: 1fr;
+      max-width: 30rem;
+      margin-inline: auto;
+      text-align: left;
+    }
+    .timeline::before {
+      top: 0;
+      bottom: 0;
+      left: 22px;
+      right: auto;
+      width: 2px;
+      height: auto;
+      background: repeating-linear-gradient(180deg, var(--green-300) 0 8px, transparent 8px 14px);
+    }
+    .timeline li {
+      text-align: left;
+      padding-left: 66px;
+      min-height: 46px;
+    }
+    .dot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      margin: 0;
+    }
+    .why {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 620px) {
+    /* On small screens the phone mockup alone tells the story; the photo would squeeze it. */
+    .vets-visual {
+      min-height: 0;
+      display: grid;
+      place-items: center;
+    }
+    .photo {
+      display: none;
+    }
+    .vets-visual :global(.vets-phone) {
+      position: relative;
+      bottom: auto;
+      --w: 260px;
+    }
+    .why-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

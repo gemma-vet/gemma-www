@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<Base title="Page not found" noindex>
+  <Fragment slot="head">
+    <script is:inline>
+      // GitHub Pages serves this page for unknown paths. Forward deep links that belong to the web app
+      // (/join/<code>, /session/<24-hex>[/posts|/feedback]) to app.gemma.vet before rendering the 404.
+      (function () {
+        var p = (location.pathname || '').replace(/\/+$/, '');
+        // Bare /session/<id> links open the posts feed (the web app only routes /posts and /feedback).
+        if (/^\/session\/[0-9a-fA-F]{24}$/.test(p)) p += '/posts';
+        if (/^\/(?:join\/[A-Za-z0-9_-]+|session\/[0-9a-fA-F]{24}\/(?:posts|feedback))$/.test(p)) {
+          document.documentElement.setAttribute('data-forwarding', '');
+          location.replace('https://app.gemma.vet' + p + location.search + location.hash);
+        }
+      })();
+    </script>
+    <style is:inline>
+      [data-forwarding] body { visibility: hidden; }
+    </style>
+  </Fragment>
+  <PageHero eyebrow="404" title="We couldn’t find that page" lede="It may have moved when we redesigned the site." center>
+    <div class="actions">
+      <a class="btn btn--primary" href="/">Go to the home page</a>
+      <a class="btn btn--ghost" href="/contact/">Contact us</a>
+    </div>
+  </PageHero>
+</Base>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+</style>

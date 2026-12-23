@@ -1,0 +1,218 @@
+---
+import { Image } from 'astro:assets';
+import golden from '../assets/photos/feed-golden.jpg';
+import cat from '../assets/photos/feed-cat.jpg';
+import beagle from '../assets/photos/feed-beagle.jpg';
+
+interface Props {
+  pet?: 'golden' | 'cat' | 'beagle';
+  variant?: 'clinic' | 'parent';
+  eager?: boolean;
+  class?: string;
+}
+const { pet = 'golden', variant = 'parent', eager = false, class: className } = Astro.props;
+
+const feeds = {
+  golden: {
+    name: 'Cooper',
+    clinic: 'Riverside Animal Hospital',
+    photo: golden,
+    posts: [
+      { author: 'Dr. Patel', time: '4 min ago', text: 'Cooper ate his whole breakfast and is resting comfortably. His vitals look great this morning! 🐾', reactions: ['❤️'] },
+      { author: 'Jess', time: '2 h ago', text: 'Short walk outside — tail wags all around.', reactions: ['👍'] },
+    ],
+  },
+  cat: {
+    name: 'Mango',
+    clinic: 'Lakeside Veterinary',
+    photo: cat,
+    posts: [
+      { author: 'Dr. Rivera', time: 'Just now', text: 'Mango is eating on his own again and charming the whole team. 🧡', reactions: ['😊', '❤️'] },
+      { author: 'Sam', time: '1 h ago', text: 'Bloodwork is back and looks good — Dr. Rivera will post the details shortly.', reactions: [] },
+    ],
+  },
+  beagle: {
+    name: 'Milo',
+    clinic: 'Oakwood Animal Hospital',
+    photo: beagle,
+    posts: [
+      { author: 'Dr. Chen', time: '6 min ago', text: 'Milo settled right onto his blanket after recovery and loved some ear scratches. 🐾', reactions: ['❤️', '😊'] },
+      { author: 'Maya', time: '1 h ago', text: 'Out of procedures smoothly — resting in a warm kennel now.', reactions: ['👍'] },
+    ],
+  },
+} as const;
+const feed = feeds[pet];
+---
+
+<div class:list={['phone', className]} role="img" aria-label={`Gemma Vet app showing care updates for ${feed.name}`}>
+  <div class="screen" aria-hidden="true">
+    <div class="status"><span>9:41</span><span class="notch"></span><span class="icons">▮▮ ◔</span></div>
+    <div class="appbar">
+      <span class="back">←</span>
+      <div>
+        <strong>{feed.name}</strong>
+        {variant === 'parent' && <small>{feed.clinic}</small>}
+      </div>
+    </div>
+    <div class="feed">
+      {
+        feed.posts.map((post, i) => (
+          <article class="post">
+            <header>
+              <span class="byline">Posted by <b>{post.author}</b></span>
+              <time>{post.time}</time>
+            </header>
+            {i === 0 && (
+              <div class="media">
+                <Image src={feed.photo} alt="" widths={[320, 640]} sizes="300px" loading={eager ? 'eager' : 'lazy'} />
+              </div>
+            )}
+            <p>{post.text}</p>
+            <footer>
+              <span class="reactions">
+                {post.reactions.length ? post.reactions.map((r) => <span>{r}</span>) : <span class="add">☺︎+</span>}
+              </span>
+              {variant === 'clinic' && <span class="seen">✓✓</span>}
+            </footer>
+          </article>
+        ))
+      }
+    </div>
+    {variant === 'clinic' && <span class="fab">+</span>}
+  </div>
+</div>
+
+<style>
+  .phone {
+    --w: 300px;
+    width: min(var(--w), 100%);
+    aspect-ratio: 9 / 19;
+    padding: 10px;
+    border-radius: 46px;
+    background: linear-gradient(145deg, #2b2f2d, #121413);
+    box-shadow:
+      var(--shadow-lg),
+      inset 0 0 0 2px rgb(255 255 255 / 8%);
+    flex-shrink: 0;
+  }
+  .screen {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 37px;
+    background: var(--sage);
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 22px 4px;
+    font-weight: 600;
+    font-size: 11px;
+    background: var(--sage);
+  }
+  .notch {
+    width: calc(var(--w) * 0.3);
+    height: 22px;
+    border-radius: 20px;
+    background: #121413;
+  }
+  .icons {
+    letter-spacing: -1px;
+    font-size: 9px;
+  }
+  .appbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 16px 10px;
+    border-bottom: 1px solid #dedede;
+  }
+  .appbar strong {
+    display: block;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  .appbar small {
+    color: var(--muted);
+    font-size: 10.5px;
+  }
+  .back {
+    font-size: 18px;
+  }
+  .feed {
+    display: grid;
+    gap: 10px;
+    padding: 12px;
+  }
+  .post {
+    background: #fff;
+    border-radius: 14px;
+    padding: 10px 12px;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  }
+  .post header {
+    margin-bottom: 8px;
+  }
+  .byline {
+    display: block;
+    color: var(--ink);
+  }
+  .post b {
+    font-weight: 600;
+  }
+  time {
+    display: block;
+    color: var(--muted);
+    font-size: 10.5px;
+  }
+  .media {
+    margin: 0 -12px 8px;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+  .media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .post p {
+    margin: 0 0 6px;
+  }
+  .post footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .reactions {
+    display: flex;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .add {
+    color: #aaa;
+    font-size: 11px;
+  }
+  .seen {
+    color: #52be80;
+    font-size: 11px;
+    letter-spacing: -3px;
+  }
+  .fab {
+    position: absolute;
+    right: 16px;
+    bottom: 18px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--green-700);
+    color: #fff;
+    font-size: 26px;
+    box-shadow: 0 8px 16px -4px rgb(70 129 95 / 60%);
+  }
+</style>

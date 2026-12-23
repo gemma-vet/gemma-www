@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<Base title="Join your team" description="Opening your Gemma Vet team invite." noindex>
+  <Fragment slot="head">
+    <script is:inline>
+      // Forward www.gemma.vet/join[/<code>] invite links to the web app (which hands off to the mobile app).
+      (function () {
+        var p = location.pathname || '/join';
+        var safe = /^\/join(?:\/[A-Za-z0-9_-]+)?\/?$/.test(p) ? p : '/join';
+        var target = 'https://app.gemma.vet' + safe + location.search + location.hash;
+        document.addEventListener('DOMContentLoaded', function () {
+          var a = document.querySelector('[data-join-link]');
+          if (a) a.href = target;
+        });
+        location.replace(target);
+      })();
+    </script>
+  </Fragment>
+  <PageHero eyebrow="Team invite" title="Opening your team invite…" center>
+    <p><a class="btn btn--primary" href="https://app.gemma.vet/join" data-join-link>Continue to Gemma Vet</a></p>
+  </PageHero>
+</Base>

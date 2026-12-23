@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+---
+
+<Base title="Download the app" description="Download Gemma Vet for iPhone or Android." noindex>
+  <PageHero
+    eyebrow="Mobile app"
+    title="Download Gemma Vet"
+    lede="Set up your clinic team in minutes, or follow your pet’s care for free with instant notifications on iPhone and Android."
+    center
+  >
+    <div class="badges" data-app-stores>
+      <StoreBadges placement="app-page" />
+    </div>
+    <p class="web">On a computer? Open this page on your iPhone or Android phone to download the app.</p>
+  </PageHero>
+  <script>
+    import { appStoreUrl, getCampaign, playStoreUrl } from '../scripts/attribution';
+
+    // Preserve the visitor's external campaign + internal placement on store badges and mobile redirects.
+    const ua = navigator.userAgent || '';
+    const isAndroid = /Android/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+
+    const incoming = new URLSearchParams(location.search);
+    const campaign = getCampaign();
+    const placement = incoming.get('utm_content') || incoming.get('placement') || (isAndroid || isIOS ? 'app-redirect' : 'app-page');
+    const playTarget = playStoreUrl(campaign, placement);
+    const iosTarget = appStoreUrl(campaign, placement);
+
+    document.querySelectorAll<HTMLAnchorElement>('[data-app-stores] a[data-store]').forEach((a) => {
+      a.dataset.placement = placement;
+      a.href = a.dataset.store === 'ios' ? iosTarget : playTarget;
+    });
+
+    if (isAndroid || isIOS) {
+      const target = isAndroid ? playTarget : iosTarget;
+      let redirected = false;
+      const go = () => {
+        if (redirected) return;
+        redirected = true;
+        location.replace(target);
+      };
+
+      const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+      if (typeof gtag === 'function') {
+        // gtag.js loads async; wait for it to send the page_view (session source) + this event, capped at 1.5s.
+        window.setTimeout(go, 1500);
+        gtag('event', 'store_redirect', {
+          store: isAndroid ? 'android' : 'ios',
+          placement,
+          transport_type: 'beacon',
+          event_callback: go,
+        });
+      } else {
+        go();
+      }
+    }
+  </script>
+</Base>
+
+<style>
+  .badges {
+    display: flex;
+    justify-content: center;
+  }
+  .web {
+    margin-top: 1.5rem;
+    color: var(--muted);
+  }
+</style>

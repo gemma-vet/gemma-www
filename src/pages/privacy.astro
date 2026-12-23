@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<Base title="Privacy Policy" description="How Gemma Vet collects, uses and protects information across the Gemma Vet apps, app.gemma.vet and www.gemma.vet.">
+  <PageHero eyebrow="Legal" title="Gemma Vet Privacy Policy" />
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+        <p class="meta"><strong>Last updated:</strong> December 19, 2026 · <strong>Originally effective:</strong> May 30, 2021</p>
+        <p>
+          This Privacy Policy explains how Gemma Vet (“Gemma”, “we”, “us”, or “our”) collects, uses, and protects
+          information across the Gemma Vet mobile applications (iOS and Android), our web application (<code>app.gemma.vet</code>),
+          and our website (<code>www.gemma.vet</code>).
+        </p>
+
+        <h2>1. Who We Are</h2>
+        <p>
+          Gemma Vet is operated by <strong>Espresoh Tech LLC</strong>, headquartered in Washington, D.C., USA. Gemma helps
+          veterinary care teams share real-time pet care updates, photos, videos, and visit feedback requests with pet
+          owners, co-owners, and referring veterinarians.
+        </p>
+
+        <h2>2. Information We Collect</h2>
+        <p>We collect only the minimum information necessary to deliver and maintain Gemma:</p>
+        <ul>
+          <li>
+            <strong>Account &amp; contact information:</strong> your phone number (used as your unique sign-in ID and to connect
+            pet owners or clinic team members with their care updates), plus optional profile details such as your name,
+            email address, clinic or team role, and profile photo.
+          </li>
+          <li>
+            <strong>Pet care updates &amp; feedback:</strong> pet names, breed or clinic case identifiers, care notes, photos,
+            videos, emoji reactions, and optional visit or app feedback shared by veterinary teams and pet owners. Clinic
+            teams may also enter a referring veterinarian’s name and email address to send patient update digests.
+          </li>
+          <li>
+            <strong>Device, notification &amp; diagnostic data:</strong> push notification tokens, an app-scoped random device
+            identifier and app version (used for compatibility checks and notification delivery), aggregate feature usage
+            events, and crash or error logs (configured to scrub phone numbers and verification codes).
+          </li>
+          <li>
+            <strong>Website inquiries:</strong> your name, email address, and message content when you contact us through our
+            website forms or by email.
+          </li>
+        </ul>
+
+        <h2>3. Mobile Device Permissions</h2>
+        <ul>
+          <li>
+            <strong>Camera &amp; Photo Library:</strong> accessed only when you choose to take or upload a pet photo or video,
+            choose a profile image, or save an update photo or video to your device gallery.
+          </li>
+          <li>
+            <strong>Push Notifications:</strong> used only when you grant notification permission to receive veterinary team
+            alerts or pet care update notifications.
+          </li>
+          <li>
+            <strong>Android Phone Number Hint &amp; Automatic SMS Verification:</strong> on Android, Gemma uses Google Play
+            Services’ permission-free Phone Number Hint picker (sharing a phone number only if you select one) and SMS
+            Retriever API (or, on older app versions, the SMS User Consent API) solely to read the single sign-in code
+            message addressed to Gemma. Gemma never requests permission to read your contacts, phone state, or SMS inbox.
+          </li>
+        </ul>
+
+        <h2>4. How We Use Information</h2>
+        <ul>
+          <li>Authenticate your account with one-time SMS verification codes and keep your session secure;</li>
+          <li>
+            Enable veterinary teams to collaborate and share live pet care timelines, photos, videos, and feedback requests
+            with pet families and referring veterinarians;
+          </li>
+          <li>Deliver transactional SMS update links, push notifications, and clinic-requested email digests;</li>
+          <li>Respond to support inquiries, account requests, and product feedback;</li>
+          <li>Monitor reliability, diagnose crashes, prevent abuse, and improve app performance and usability.</li>
+        </ul>
+        <p>
+          <strong>No Data Sales or Ad Tracking:</strong> We do <strong>not</strong> sell or rent your personal information, we do{' '}
+          <strong>not</strong> use third-party advertising pixels or cross-app ad tracking, and we do <strong>not</strong> build
+          advertising audiences from your data.
+        </p>
+
+        <h2>5. SMS Messaging &amp; Mobile Privacy</h2>
+        <p>
+          Gemma sends transactional SMS messages solely for (a) one-time sign-in verification codes requested by you, (b)
+          veterinary clinic team invitations, and (c) pet care update or visit feedback links sent on behalf of your
+          veterinary clinic. When pet owners sign in to the Gemma mobile app and enable push notifications, routine pet
+          updates are delivered via push notifications instead of SMS.
+        </p>
+        <p>
+          Message frequency varies based on your sign-in activity or your pet’s clinic visit. Standard message and data
+          rates may apply. To receive updates as push notifications instead of SMS, sign in to the Gemma Vet mobile app and
+          enable notifications; to stop clinic updates altogether, ask your veterinary clinic to remove your phone number
+          from the visit, or email <a href="mailto:hello@gemma.vet">hello@gemma.vet</a> for assistance.
+        </p>
+        <p>
+          <strong>No mobile information, phone numbers, or SMS opt-in data will be shared with or sold to third parties or
+          affiliates for marketing or promotional purposes.</strong>
+        </p>
+
+        <h2>6. Service Providers We Use</h2>
+        <p>We share information only with vetted infrastructure and communication providers strictly as needed to operate Gemma:</p>
+        <ul>
+          <li>
+            <strong>Google Cloud Platform &amp; Firebase</strong> (cloud hosting, encrypted media storage, phone-number
+            authentication, push notifications, and first-party product analytics);
+          </li>
+          <li><strong>MongoDB Atlas</strong> (encrypted database hosting in the United States);</li>
+          <li><strong>Auth0 by Okta</strong> (passwordless SMS sign-in for older app versions);</li>
+          <li><strong>Twilio &amp; BulkVS</strong> (transactional SMS delivery);</li>
+          <li>
+            <strong>Brevo &amp; EmailJS</strong> (referring-vet email digests, clinic feedback notifications, and website contact
+            messages);
+          </li>
+          <li><strong>Sentry</strong> (crash and error diagnostics with personal identifiers scrubbed).</li>
+        </ul>
+        <p>
+          We may also disclose information when required by applicable law or valid legal process, or to protect the
+          security and integrity of our users and services.
+        </p>
+
+        <h2>7. Cookies &amp; Browser Storage</h2>
+        <p>
+          Our website (<code>www.gemma.vet</code>) and web application (<code>app.gemma.vet</code>) use first-party
+          cookies and browser storage for essential interface preferences and Google Analytics (with ad personalization
+          and Google Signals disabled) in production to understand aggregate usage. We do not use third-party advertising
+          or retargeting cookies. You can clear or block cookies and site storage at any time in your browser settings.
+        </p>
+
+        <h2>8. Data Security, Retention &amp; Account Deletion</h2>
+        <p>
+          All communications between Gemma apps and our servers are encrypted in transit via TLS (HTTPS), and database and
+          media storage are encrypted at rest with restricted access controls. We retain account and clinic session
+          records for as long as needed to provide Gemma to you and your veterinary clinic, or until deleted.
+        </p>
+        <p>
+          <strong>Deleting Your Account:</strong> You can permanently delete your Gemma account at any time directly in the
+          mobile app (<strong>Menu → Edit Profile → Delete account</strong>). If you have already uninstalled the app or need
+          assistance deleting your account, visit <a href="/delete/">www.gemma.vet/delete</a> or email us at{' '}
+          <a href="mailto:hello@gemma.vet">hello@gemma.vet</a>.
+        </p>
+
+        <h2>9. Your Privacy Rights &amp; Children’s Privacy</h2>
+        <p>
+          Depending on your location (including under GDPR, UK GDPR, CCPA/CPRA, and other applicable privacy laws), you may
+          request access to, correction of, export of, or deletion of your personal data by contacting us at{' '}
+          <a href="mailto:hello@gemma.vet">hello@gemma.vet</a>.
+        </p>
+        <p>
+          Gemma is designed for veterinary professionals and adult pet owners and is not directed to children under 13 (or
+          16 where applicable). We do not knowingly collect personal data from children.
+        </p>
+
+        <h2>10. Changes &amp; Contact Us</h2>
+        <p>
+          If we make material updates to this Privacy Policy, we will post the updated version at{' '}
+          <code>www.gemma.vet/privacy</code> and revise the “Last updated” date at the top of this page.
+        </p>
+        <p>
+          For privacy questions or requests, contact <strong>Espresoh Tech LLC</strong> (Washington, D.C., USA) at{' '}
+          <a href="mailto:hello@gemma.vet">hello@gemma.vet</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+</Base>
