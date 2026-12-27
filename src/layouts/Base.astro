@@ -1,0 +1,172 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { company, gaMeasurementId, links } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Path to a share image under /public, or absolute URL. */
+  image?: string;
+  noindex?: boolean;
+  /** Hide header/footer chrome (used by forwarders). */
+  bare?: boolean;
+}
+
+const {
+  title,
+  description = 'Gemma Vet lets veterinary teams share real-time photo, video and text care updates with pet parents — by private text link or free app notification.',
+  image = '/images/og-gemma.jpg',
+  noindex = false,
+  bare = false,
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://www.gemma.vet');
+const canonical = new URL(Astro.url.pathname, site).href;
+const imageUrl = new URL(image, site).href;
+const fullTitle = title === 'Gemma Vet' ? 'Gemma Vet — Real-time pet care updates' : `${title} | Gemma Vet`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${site.origin}/#org`,
+      name: 'Gemma Vet',
+      legalName: company.legalName,
+      url: site.origin,
+      logo: `${site.origin}/images/apple-touch-icon.png`,
+      email: links.email,
+      sameAs: [links.instagram, links.x],
+    },
+    {
+      '@type': 'MobileApplication',
+      name: 'Gemma Vet',
+      operatingSystem: 'iOS, Android',
+      applicationCategory: 'BusinessApplication',
+      installUrl: [links.appStore, links.googlePlay],
+      publisher: { '@id': `${site.origin}/#org` },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#46815f" />
+    <meta name="apple-itunes-app" content="app-id=1567008819" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href="/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gemma Vet" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gemma Vet — real-time photo and video care updates from your vet" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@gemma_vet" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('js');
+      }
+    </script>
+    <slot name="head" />
+    <script is:inline define:vars={{ gaId: gaMeasurementId }}>
+      if (
+        (location.hostname === 'www.gemma.vet' || location.hostname === 'gemma.vet') &&
+        !document.documentElement.hasAttribute('data-forwarding') &&
+        !/^\/join(\/|$)/.test(location.pathname)
+      ) {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', gaId, {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {!bare && <Header />}
+    <main id="main">
+      <slot />
+    </main>
+    {!bare && <Footer />}
+    <script>
+      import { appStoreUrl, getCampaign, playStoreUrl } from '../scripts/attribution';
+
+      // Credit store installs to the visitor's external campaign (kept across internal pages), not gemma.vet.
+      const campaign = getCampaign();
+      if (campaign) {
+        document.querySelectorAll<HTMLAnchorElement>('a[data-store]').forEach((a) => {
+          const placement = a.dataset.placement || '';
+          a.href = a.dataset.store === 'ios' ? appStoreUrl(campaign, placement) : playStoreUrl(campaign, placement);
+        });
+      }
+
+      // Reveal-on-scroll; content stays visible if JS or IntersectionObserver is unavailable.
+      const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        items.forEach((el) => io.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Track outbound App Store & Google Play clicks by placement in GA4.
+      document.addEventListener('click', (e) => {
+        const target = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[data-store]') : null;
+        if (!target) return;
+        const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+        if (typeof gtag === 'function') {
+          gtag('event', 'store_click', {
+            store: target.dataset.store || 'unknown',
+            placement: target.dataset.placement || 'default',
+            page_path: location.pathname,
+            transport_type: 'beacon',
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

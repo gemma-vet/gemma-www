@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<Base title="Delete your account" description="How to permanently delete your Gemma Vet account in the app, or by email if you’ve uninstalled it.">
+  <PageHero eyebrow="Account & privacy" title="Delete your Gemma Vet account" />
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+        <h2>Delete directly in the Gemma Vet app</h2>
+        <p>You can permanently delete your Gemma Vet account from the mobile app at any time:</p>
+        <ol>
+          <li>Open the Gemma Vet app and sign in with your phone number.</li>
+          <li>
+            Open the main menu drawer, tap your name to open <strong>Edit Profile</strong>, and tap{' '}
+            <strong>Delete account</strong> at the bottom (or tap <strong>Delete account</strong> on the Setup Profile screen).
+          </li>
+          <li>
+            Confirm deletion. If you are the only admin of a clinic team with other members, promote another admin or delete
+            the team first.
+          </li>
+        </ol>
+
+        <h2>What is deleted vs. preserved</h2>
+        <ul>
+          <li>
+            <strong>Deleted immediately:</strong> your sign-in credentials, profile photo, email address, push notification
+            tokens, notifications, pending team invitations, and any team where you are the only member.
+          </li>
+          <li>
+            <strong>Preserved anonymously for veterinary clinics:</strong> historical patient updates you authored remain
+            visible to the clinic with your name replaced by “Deleted user”.
+          </li>
+          <li>
+            <strong>Pet owners:</strong> you can follow clinic updates via SMS links in your browser without an account, or
+            sign in to the Gemma Vet app to view your pets and receive push notifications. Deleting your app account removes your
+            sign-in, profile, and push notification tokens while preserving your clinic contact record so SMS updates from
+            your veterinarian are not interrupted.
+          </li>
+        </ul>
+
+        <h2>Already uninstalled the app?</h2>
+        <p>
+          If you no longer have the app installed and would like us to delete your account manually, email us with the phone
+          number registered to your account at{' '}
+          <a href="mailto:hello@gemma.vet?subject=Gemma%20Vet%20%E2%80%94%20Account%20Deletion%20Request">hello@gemma.vet</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+</Base>

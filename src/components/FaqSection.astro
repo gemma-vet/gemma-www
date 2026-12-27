@@ -1,0 +1,115 @@
+---
+import type { Faq } from '../data/site';
+
+interface Props {
+  groups: { title?: string; items: Faq[] }[];
+  heading?: string;
+  id?: string;
+}
+const { groups, heading = 'Frequently asked questions', id = 'faq' } = Astro.props;
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: groups.flatMap((g) =>
+    g.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  ),
+};
+---
+
+<section class="section" id={id} aria-labelledby={`${id}-title`}>
+  <div class="container layout">
+    <div class="intro" data-reveal>
+      <span class="eyebrow">FAQ</span>
+      <h2 id={`${id}-title`}>{heading}</h2>
+      <p class="lede">Still curious? Email <a href="mailto:hello@gemma.vet">hello@gemma.vet</a>.</p>
+    </div>
+    <div class="groups">
+      {
+        groups.map((g) => (
+          <div class="group" data-reveal>
+            {g.title && <h3>{g.title}</h3>}
+            {g.items.map((f) => (
+              <details>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</section>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .intro {
+    position: sticky;
+    top: 110px;
+  }
+  .groups {
+    display: grid;
+    gap: 2.5rem;
+  }
+  h3 {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--green-700);
+    margin-bottom: 0.75rem;
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 0;
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: var(--green-900);
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+  }
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  details p {
+    color: var(--muted);
+    margin: -0.25rem 0 1.25rem;
+    max-width: 40rem;
+  }
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .intro {
+      position: static;
+    }
+  }
+</style>

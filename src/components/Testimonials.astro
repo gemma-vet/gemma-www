@@ -1,0 +1,93 @@
+---
+import { testimonials } from '../data/site';
+
+interface Props {
+  title?: string;
+  eyebrow?: string;
+}
+const { title = 'Words from pet families', eyebrow = 'Pet parents say' } = Astro.props;
+---
+
+<section class="section testimonials" aria-labelledby="testimonials-title">
+  <div class="container">
+    <div class="section-head section-head--center" data-reveal>
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 id="testimonials-title">{title}</h2>
+    </div>
+    <div class="grid">
+      {
+        testimonials.map((t, i) => (
+          <figure class:list={['card', { featured: i === 0 }]} data-reveal>
+            <svg class="mark" viewBox="0 0 32 24" width="32" height="24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M0 24V13.7C0 5.9 4.5 1.3 12.2 0l1.4 3.4C9 4.6 6.7 7.2 6.4 11.2H12V24H0Zm18.4 0V13.7C18.4 5.9 22.9 1.3 30.6 0L32 3.4c-4.6 1.2-6.9 3.8-7.2 7.8h5.6V24h-12Z"
+              />
+            </svg>
+            <blockquote>{t.quote}</blockquote>
+            <figcaption>— {t.author}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .card {
+    margin: 0;
+    padding: 1.75rem;
+    border-radius: var(--radius);
+    background: #fff;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+  }
+  .featured {
+    grid-row: span 2;
+    background: var(--green-900);
+    border-color: transparent;
+    color: #fff;
+  }
+  .featured blockquote {
+    font-size: 1.25rem;
+    line-height: 1.55;
+  }
+  .featured figcaption {
+    color: var(--green-200);
+  }
+  .mark {
+    color: var(--green-300);
+    margin-bottom: 1rem;
+  }
+  blockquote {
+    margin: 0 0 1.25rem;
+    flex: 1;
+  }
+  figcaption {
+    font-weight: 600;
+    color: var(--green-700);
+  }
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .featured {
+      grid-column: span 2;
+      grid-row: auto;
+    }
+  }
+  @media (max-width: 620px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .featured {
+      grid-column: auto;
+    }
+  }
+</style>
