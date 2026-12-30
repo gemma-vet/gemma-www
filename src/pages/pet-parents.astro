@@ -17,9 +17,9 @@ const appFeatures = [
   { icon: 'bell', title: 'Free push notifications', text: 'Get every update the moment it’s posted — and fewer text messages.' },
   { icon: 'paw', title: '“My Pets” history', text: 'All of your pets and every visit in one place, long after you’ve gone home.' },
   { icon: 'download', title: 'Save & share', text: 'Save photos and videos to your phone or share them with family and friends.' },
-  { icon: 'heart', title: 'React & say thanks', text: 'Send a ❤️ or 👍 so the care team knows you’ve seen their update.' },
+  { icon: 'heart', title: 'React & say thanks', text: 'Send a ❤️ or 👍 so the care team knows you’ve seen their update — family members viewing a shared link can each add their own reactions.' },
   { icon: 'star', title: 'Share feedback', text: 'Tell your clinic how they did after the visit — it helps them improve.' },
-  { icon: 'link', title: 'Open shared links', text: 'When the app is installed, your clinic’s text links open right in it.' },
+  { icon: 'link', title: 'Open shared links', text: 'Clinic text links and family-shared visit links open right in the app so relatives and friends can follow along with push notifications.' },
 ] as const;
 ---
 
@@ -58,7 +58,7 @@ const appFeatures = [
           </p>
           <ul class="check-list">
             <li>Works on any phone</li>
-            <li>Private to you and your co-owners</li>
+            <li>Private link — easy to share with family</li>
             <li>Photos, videos and notes in one feed</li>
           </ul>
         </article>
@@ -108,10 +108,10 @@ const appFeatures = [
       <div class="refer-card" data-reveal>
         <span class="refer-icon"><Icon name="users" size={26} /></span>
         <div class="refer-copy">
-          <h2 id="refer-vet-title">Wish your regular vet sent updates like this?</h2>
+          <h2 id="refer-vet-title">Wish more vets sent updates like this?</h2>
           <p>
-            Tell your primary-care or specialty clinic about Gemma Vet. Any veterinary team can set it up in
-            minutes — nothing to install on clinic computers.
+            Tell another veterinary clinic about Gemma Vet. Any care team can set it up on their phones in
+            minutes — no clinic computer setup or IT integration.
           </p>
         </div>
         <div class="refer-actions">
@@ -122,7 +122,7 @@ const appFeatures = [
             data-share-url="https://www.gemma.vet/vets/?utm_source=pet_parent_share&utm_medium=referral"
           >
             <Icon name="link" size={18} />
-            <span data-share-label>Share with your vet</span>
+            <span data-share-label>Share with a clinic</span>
           </button>
           <a class="btn btn--ghost" href="/vets/">
             For vet teams <span class="arrow" aria-hidden="true">→</span>
@@ -139,9 +139,10 @@ const appFeatures = [
   const btn = document.querySelector<HTMLButtonElement>('[data-share-vet]');
   if (btn) {
     const label = btn.querySelector<HTMLElement>('[data-share-label]');
-    const shareUrl = btn.dataset.shareUrl || 'https://www.gemma.vet/vets';
+    const defaultLabel = label?.textContent || 'Share with a clinic';
+    const shareUrl = btn.dataset.shareUrl || 'https://www.gemma.vet/vets/';
     const shareText =
-      'Our pet’s care team sent us real-time photo and video updates with Gemma Vet — any veterinary team can set it up in minutes, with nothing to install on clinic computers:';
+      'Came across Gemma Vet for sending quick photo and video updates during vet visits — would love updates like this!';
     let resetTimer: number | undefined;
 
     const trackShare = (method: string) => {
@@ -153,35 +154,65 @@ const appFeatures = [
 
     const flashCopied = () => {
       if (!label) return;
-      label.textContent = 'Link copied!';
+      label.textContent = 'Message copied!';
       window.clearTimeout(resetTimer);
       resetTimer = window.setTimeout(() => {
-        label.textContent = 'Share with your vet';
+        label.textContent = defaultLabel;
       }, 2400);
+    };
+
+    const copyTextFallback = (text: string): boolean => {
+      if (!document.body) return false;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.readOnly = true;
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      try {
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        return (document as unknown as { execCommand(cmd: string): boolean }).execCommand('copy');
+      } catch {
+        return false;
+      } finally {
+        ta.remove();
+      }
     };
 
     btn.addEventListener('click', async () => {
       if (typeof navigator.share === 'function') {
         try {
-          await navigator.share({ title: 'Gemma Vet for veterinary teams', text: shareText, url: shareUrl });
+          await navigator.share({ title: 'Photo & video updates during vet visits', text: shareText, url: shareUrl });
           trackShare('web_share');
           return;
         } catch (err) {
-          if (err instanceof DOMException && err.name === 'AbortError') return;
+          const errName = err instanceof DOMException ? err.name : (err as { name?: string } | null)?.name;
+          if (errName === 'AbortError' || errName === 'InvalidStateError') return;
         }
       }
+      const combined = `${shareText} ${shareUrl}`;
+      let copied = false;
       if (navigator.clipboard?.writeText) {
         try {
-          await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
-          trackShare('clipboard');
-          flashCopied();
-          return;
+          await navigator.clipboard.writeText(combined);
+          copied = true;
         } catch {
-          // Fall through to navigating directly to /vets
+          copied = copyTextFallback(combined);
         }
+      } else {
+        copied = copyTextFallback(combined);
+      }
+      if (copied) {
+        trackShare('clipboard');
+        flashCopied();
+        return;
       }
       trackShare('navigate');
-      window.location.href = '/vets';
+      window.location.href = '/vets/';
     });
   }
 </script>

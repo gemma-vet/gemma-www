@@ -152,7 +152,7 @@ export type Faq = { q: string; a: string };
 export const vetFaqs: Faq[] = [
   {
     q: 'How long does it take to get my team started?',
-    a: 'Minutes. Download Gemma Vet, sign in with your mobile number, create your clinic team, and share the invite link or join code with colleagues. There is nothing to install on clinic computers and no integration project.',
+    a: 'Minutes. Download Gemma Vet, sign in with your mobile number, create your clinic team, and share your invite link or 4-character team code with colleagues — or link departments in the same hospital to transfer active patients. There is no clinic computer setup and no IT integration project.',
   },
   {
     q: 'Do pet parents need to download anything?',
@@ -183,7 +183,7 @@ export const petParentFaqs: Faq[] = [
   },
   {
     q: 'How do I stop text messages?',
-    a: 'Install the free Gemma Vet app, sign in with the same mobile number and turn on notifications to receive updates by push instead of SMS. To stop updates altogether, ask your clinic to remove your phone number from the visit.',
+    a: 'Install the free Gemma Vet app, sign in with the same mobile number and turn on notifications to receive updates by push instead of SMS. To opt out of texts or stop updates altogether, reply STOP to any text message, ask your clinic to remove your phone number from the visit, or email hello@gemma.vet.',
   },
   {
     q: 'I have a question about my pet’s health. Who do I contact?',

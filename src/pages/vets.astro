@@ -15,12 +15,12 @@ const features = [
   {
     icon: 'camera',
     title: 'Photo, video & text updates',
-    text: 'Share photo and video carousels with one-tap templates in seconds, and spot Seen status and owner reactions right on the patient list — with no chat inbox to monitor.',
+    text: 'Share up to 10 photos and videos per update, quick-post in 1 tap with + from the patient list or {pet} templates, and spot Seen, reaction and SMS delivery alerts — with no inbox to monitor.',
   },
   {
     icon: 'users',
-    title: 'Shared clinic teams',
-    text: 'Invite colleagues with a link or join code. Everyone on the team sees every patient and can post updates.',
+    title: 'Shared & linked hospital teams',
+    text: 'Invite colleagues with a link or 4-character code — and link ER, ICU, or specialty teams in the same hospital to transfer active visits on one timeline.',
   },
   {
     icon: 'heart',
@@ -40,14 +40,14 @@ const features = [
   {
     icon: 'search',
     title: 'Patient archive & search',
-    text: 'Look up returning patients by pet name, owner or phone in one tap — their details and visit history carry right over.',
+    text: 'Search-first intake finds patients by pet, owner or phone across your team and linked hospital departments — catching active visits for 1-tap transfer instead of duplicates.',
   },
 ] as const;
 
 const workflow = [
   { t: 'Create your team', d: 'Sign in with your mobile number and name your clinic team.' },
-  { t: 'Invite colleagues', d: 'Share an invite link or join code — doctors, nurses, techs and CSRs.' },
-  { t: 'Add a patient', d: 'Enter pet and owner details — or pull up a returning patient in one tap.' },
+  { t: 'Invite colleagues', d: 'Share an invite link or 4-character code — doctors, nurses, techs and CSRs.' },
+  { t: 'Add a patient', d: 'Search returning patients by pet, owner or phone — or transfer an active visit from a linked team.' },
   { t: 'Post updates', d: 'Send photos, videos or a one-tap template note by private text link or push.' },
   { t: 'Close the loop', d: 'Archive at pickup, request client feedback & Google reviews, and email referring-vet digests.' },
 ];
@@ -55,7 +55,7 @@ const workflow = [
 
 <Base
   title="For veterinary teams"
-  description="Share photo, video and text care updates with pet parents in seconds. Shared clinic teams, referring-vet digests, post-visit feedback and Google reviews — all from your phone."
+  description="Share photo, video and text care updates with pet parents in seconds. Shared & linked hospital teams, referring-vet digests, post-visit feedback and Google reviews — all from your phone."
 >
   <PageHero
     eyebrow="For veterinary teams"

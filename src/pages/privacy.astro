@@ -8,7 +8,7 @@ import PageHero from '../components/PageHero.astro';
   <section class="section">
     <div class="container">
       <article class="prose">
-        <p class="meta"><strong>Last updated:</strong> December 19, 2026 · <strong>Originally effective:</strong> May 30, 2021</p>
+        <p class="meta"><strong>Last updated:</strong> December 30, 2026 · <strong>Originally effective:</strong> May 30, 2021</p>
         <p>
           This Privacy Policy explains how Gemma Vet (“Gemma”, “we”, “us”, or “our”) collects, uses, and protects
           information across the Gemma Vet mobile applications (iOS and Android), our web application (<code>app.gemma.vet</code>),
@@ -36,9 +36,9 @@ import PageHero from '../components/PageHero.astro';
             teams may also enter a referring veterinarian’s name and email address to send patient update digests.
           </li>
           <li>
-            <strong>Device, notification &amp; diagnostic data:</strong> push notification tokens, an app-scoped random device
-            identifier and app version (used for compatibility checks and notification delivery), aggregate feature usage
-            events, and crash or error logs (configured to scrub phone numbers and verification codes).
+            <strong>Device, notification &amp; diagnostic data:</strong> push notification tokens or installation identifiers,
+            an app-scoped random device identifier and app version (used for compatibility checks and notification delivery),
+            aggregate feature usage events, and crash or error logs (configured to scrub phone numbers and verification codes).
           </li>
           <li>
             <strong>Website inquiries:</strong> your name, email address, and message content when you contact us through our
@@ -91,8 +91,9 @@ import PageHero from '../components/PageHero.astro';
         <p>
           Message frequency varies based on your sign-in activity or your pet’s clinic visit. Standard message and data
           rates may apply. To receive updates as push notifications instead of SMS, sign in to the Gemma Vet mobile app and
-          enable notifications; to stop clinic updates altogether, ask your veterinary clinic to remove your phone number
-          from the visit, or email <a href="mailto:hello@gemma.vet">hello@gemma.vet</a> for assistance.
+          enable notifications; you may also reply <strong>STOP</strong> to any text message to opt out of SMS, ask your
+          veterinary clinic to remove your phone number from the visit, or email{' '}
+          <a href="mailto:hello@gemma.vet">hello@gemma.vet</a> for assistance.
         </p>
         <p>
           <strong>No mobile information, phone numbers, or SMS opt-in data will be shared with or sold to third parties or
@@ -123,9 +124,11 @@ import PageHero from '../components/PageHero.astro';
         <h2>7. Cookies &amp; Browser Storage</h2>
         <p>
           Our website (<code>www.gemma.vet</code>) and web application (<code>app.gemma.vet</code>) use first-party
-          cookies and browser storage for essential interface preferences and Google Analytics (with ad personalization
-          and Google Signals disabled) in production to understand aggregate usage. We do not use third-party advertising
-          or retargeting cookies. You can clear or block cookies and site storage at any time in your browser settings.
+          cookies and browser storage for essential interface preferences (such as dismissed prompts, an anonymous
+          per-browser reaction identifier, and same-tab <code>utm_*</code> campaign attribution in{' '}
+          <code>sessionStorage</code>) and Google Analytics (with ad personalization and Google Signals disabled) in
+          production to understand aggregate usage. We do not use third-party advertising or retargeting cookies. You can
+          clear or block cookies and site storage at any time in your browser settings.
         </p>
 
         <h2>8. Data Security, Retention &amp; Account Deletion</h2>

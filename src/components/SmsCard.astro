@@ -7,13 +7,13 @@ interface Props {
 const { class: className, pet = 'Cooper', clinic = 'Riverside Animal Hospital' } = Astro.props;
 ---
 
-<div class:list={['sms', className]} role="img" aria-label={`Text message: ${pet} says hi and is in good care at ${clinic}, with a link to view the update`}>
+<div class:list={['sms', className]} role="img" aria-label={`Text message: ${pet} is in good hands with ${clinic}, with a link to view the latest update`}>
   <div class="head" aria-hidden="true">
     <span class="dot">G</span>
     <div><b>Gemma Vet</b><small>Text Message · now</small></div>
   </div>
   <p aria-hidden="true">
-    {pet} says hi 🐾 and is in good care at {clinic}. Here’s an update from the medical team:{' '}
+    {pet} is in good hands with {clinic}. View the latest update:{' '}
     <span class="link">app.gemma.vet/session/…</span>
   </p>
 </div>
